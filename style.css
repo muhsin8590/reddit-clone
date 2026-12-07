@@ -1,0 +1,513 @@
+/* Reddit Clone - simple responsive styling */
+
+:root {
+  --page-bg: #dae0e6;
+  --surface: #ffffff;
+  --surface-soft: #f6f7f8;
+  --text: #1c1c1c;
+  --muted: #7c7c7c;
+  --border: #e5e7eb;
+  --accent: #ff4500;
+  --accent-soft: #fff0eb;
+  --hover: #f1f3f5;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="dark"] {
+  --page-bg: #111315;
+  --surface: #1a1d20;
+  --surface-soft: #24282c;
+  --text: #e6e8ea;
+  --muted: #a1a6ab;
+  --border: #343a40;
+  --accent: #ff6a36;
+  --accent-soft: #3a241d;
+  --hover: #2b3035;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Top navigation */
+.navbar {
+  height: 64px;
+  width: 100%;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  min-width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.logo-icon {
+  color: var(--accent);
+  font-size: 35px;
+  line-height: 1;
+}
+
+.logo-text {
+  letter-spacing: -1px;
+}
+
+.clone {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.search {
+  width: min(620px, 55vw);
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 0 18px;
+  outline: none;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.search:focus {
+  border-color: var(--accent);
+}
+
+.theme-toggle {
+  margin-left: auto;
+  min-width: 94px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.theme-toggle:hover {
+  background: var(--hover);
+}
+
+/* Main three-column layout */
+.layout {
+  width: min(1320px, 96%);
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 680px) 280px;
+  gap: 24px;
+  align-items: start;
+}
+
+.sidebar-left {
+  position: sticky;
+  top: 88px;
+  padding: 10px 8px;
+}
+
+.nav-item {
+  display: block;
+  padding: 11px 13px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-item:hover {
+  background: var(--hover);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.sidebar-title {
+  margin: 24px 12px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.feed {
+  min-width: 0;
+}
+
+.post {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+
+.votes {
+  width: 38px;
+  flex: 0 0 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 0;
+  border-radius: 8px;
+  background: var(--surface-soft);
+}
+
+.vote-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 17px;
+  padding: 3px 7px;
+}
+
+.vote-btn.up.active,
+.vote-btn.up:hover {
+  color: #ff4500;
+}
+
+.vote-btn.down.active,
+.vote-btn.down:hover {
+  color: #7193ff;
+}
+
+.vote-count {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vote-count.up {
+  color: #ff4500;
+}
+
+.vote-count.down {
+  color: #7193ff;
+}
+
+.post-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 2px 0 10px;
+}
+
+.post-meta strong {
+  color: var(--text);
+}
+
+.post-title {
+  margin: 0 0 9px;
+  font-size: 19px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.post-text {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Actual images supplied for the project */
+.post-image {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  min-height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 12px 0;
+  background: var(--surface-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.action-btn {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.action-btn.saved {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Comments */
+.comments {
+  display: none;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.comments.open {
+  display: block;
+}
+
+.comment {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.comment strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent);
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.comment-form input:focus {
+  border-color: var(--accent);
+}
+
+.comment-form button,
+.btn-primary {
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.comment-form button:hover,
+.btn-primary:hover {
+  filter: brightness(0.94);
+}
+
+/* Right-side information card */
+.sidebar-right {
+  position: sticky;
+  top: 88px;
+}
+
+.card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.btn-primary {
+  width: 100%;
+}
+
+/* Toast message */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  transform: translate(-50%, 15px);
+  padding: 11px 18px;
+  border-radius: 7px;
+  background: #222222;
+  color: #ffffff;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sidebar-right {
+    display: none;
+  }
+
+  .logo {
+    min-width: 160px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .navbar {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    min-width: auto;
+    font-size: 22px;
+  }
+
+  .logo-icon {
+    font-size: 30px;
+  }
+
+  .search {
+    order: 3;
+    width: 100%;
+    flex: 1 0 100%;
+  }
+
+  .theme-toggle {
+    min-width: auto;
+    margin-left: auto;
+    padding: 8px 11px;
+  }
+
+  .layout {
+    width: 100%;
+    margin: 12px auto;
+    display: block;
+  }
+
+  .sidebar-left {
+    position: static;
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 4px 10px 12px;
+  }
+
+  .sidebar-left nav {
+    display: flex;
+    gap: 5px;
+  }
+
+  .sidebar-left .nav-item {
+    white-space: nowrap;
+    margin: 0;
+    padding: 9px 11px;
+  }
+
+  .sidebar-title,
+  .sidebar-left > .nav-item {
+    display: none;
+  }
+
+  .feed {
+    padding: 0 8px;
+  }
+
+  .post {
+    gap: 9px;
+    padding: 12px 10px;
+  }
+
+  .post-title {
+    font-size: 17px;
+  }
+
+  .post-image {
+    max-height: 280px;
+    min-height: 150px;
+  }
+
+  .actions {
+    gap: 2px;
+  }
+
+  .action-btn {
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+}
